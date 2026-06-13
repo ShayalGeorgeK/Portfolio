@@ -1,7 +1,35 @@
-import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
-import React from "react";
+import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkedAlt, FaPaperPlane, FaPhone } from "react-icons/fa";
+import { useRef } from "react";
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
+
+  const serviceId = import.meta.env.VITE_EMAIL_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAIL_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAIL_PUBLIC_KEY;
+
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs.sendForm(
+      serviceId,
+      templateId,
+      form.current,
+      publicKey
+    )
+    .then(() => {
+      alert("Message sent successfully!");
+      form.current.reset();
+    })
+    .catch((error) => {
+      console.log(error);
+      alert("Failed to send message");
+    });
+  };
+
+
   const contactInfo = [
     {
       id: 1,
@@ -83,7 +111,7 @@ const ContactSection = () => {
           </div>
           {/* contact form */}
           <div className="bg-gray-800 rounded-lg p-6">
-            <form>
+            <form ref={form} onSubmit={sendEmail}>
               <div className="mb-4">
                 <label htmlFor="name" className="text-white block mb-2 text-sm font-medium">
                   Name
@@ -91,6 +119,7 @@ const ContactSection = () => {
                 <input
                   type="text"
                   id="name"
+                  name="user_name"
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-primary transition-colors"
                   placeholder="Your Name"
                   required
@@ -103,6 +132,7 @@ const ContactSection = () => {
                 <input
                   type="email"
                   id="email"
+                  name="user_email"
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-primary transition-colors"
                   placeholder="your@email.com"
                   required
@@ -114,6 +144,7 @@ const ContactSection = () => {
                 </label>
                 <textarea
                   id="message"
+                  name="user_message"
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-primary transition-colors"
                   placeholder="Your Message..."
                   rows={4}
@@ -123,7 +154,7 @@ const ContactSection = () => {
               <button
                 type="Submit"
                 className="w-full px-6 py-2.5 bg-primary text-white rounded-lg hover:bg-primary/80 cursor-pointer"
-              >
+              > <FaPaperPlane size={16} className="inline-block mr-2" />
                 Send Message
               </button>
             </form>
