@@ -64,11 +64,9 @@ const Education = () => {
 										{edu.duration}
 									</div>
 								</div>
-								<p className="text-gray-400 text-sm leading-relaxed mb-4">
-									{edu.details}
-								</p>
+								<p className="text-gray-400 text-sm leading-relaxed mb-4">{edu.details}</p>
 								<div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-primary font-bold">
-									<CheckCircle size={12}/>
+									<CheckCircle size={12} />
 									Academic Excellence
 								</div>
 							</div>

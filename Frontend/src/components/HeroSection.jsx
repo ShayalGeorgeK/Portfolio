@@ -21,7 +21,11 @@ const HeroSection = () => {
               </h1>
             </div>
             <p className="text-gray-300 pt-8 text-center lg:text-left mx-auto max-w-xl">
-              Aspiring MERN Stack Developer with hands-on experience building full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Strong foundation in JavaScript, REST API development, and responsive UI design. Passionate about developing scalable and user-focused applications while following clean code practices. Seeking an entry-level software developer role to apply my technical skills and grow as a full-stack engineer.
+              Aspiring MERN Stack Developer with hands-on experience building full-stack web applications
+              using MongoDB, Express.js, React.js, and Node.js. Strong foundation in JavaScript, REST API
+              development, and responsive UI design. Passionate about developing scalable and user-focused
+              applications while following clean code practices. Seeking an entry-level software developer
+              role to apply my technical skills and grow as a full-stack engineer.
             </p>
             <div className="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max lg:mx-0">
               <button className="px-6 md:px-7 py-3 rounded-full relative group hover:scale-105 w-full origin-center transition-all ease-in-out bg-primary flex justify-center">
@@ -34,7 +38,11 @@ const HeroSection = () => {
                     <Download size={18} className="text-primary" />
                     <div className="download-loader text-white hidden"></div>
                   </div>
-                  <a href="/resume.pdf" download="resume.pdf" className="pl-2 relative text-primary whitespace-nowrap">
+                  <a
+                    href="/resume.pdf"
+                    download="resume.pdf"
+                    className="pl-2 relative text-primary whitespace-nowrap"
+                  >
                     Download Resume
                   </a>
                 </div>
@@ -43,10 +51,16 @@ const HeroSection = () => {
           </div>
           <div className="lg:h-full md:flex">
             <div className="flex w-full h-96 min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
-              <div className="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-r opacity-25 from-[#0c64ac] to-primary blur-2xl">
-              </div>
+              <div className="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-r opacity-25 from-[#0c64ac] to-primary blur-2xl"></div>
               <div className="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] shadow-lg border border-cyan-500">
-                <img src={hero} alt="Hero pic" width="500" height="auto" loading="lazy" className="w-full h-full rounded-[30%_70%_70%_30%/30%_30%_70%_70%] object-cover" />
+                <img
+                  src={hero}
+                  alt="Hero pic"
+                  width="500"
+                  height="auto"
+                  loading="lazy"
+                  className="w-full h-full rounded-[30%_70%_70%_30%/30%_30%_70%_70%] object-cover"
+                />
               </div>
             </div>
           </div>
